@@ -1,0 +1,42 @@
+4.13.3
+UNSAT | 15-minute window contains its event and starts on a boundary
+UNSAT | subtotal timestamp routes back to its original window
+UNSAT | sorted timestamps give contiguous window runs within a shard
+UNSAT | starting an empty shard preserves prior totals
+UNSAT | row step preserves equivalence between the direct and shard folds
+UNSAT | nonempty shard totals commute when Flink receives them in any order
+UNSAT | empty key emits no subtotal and every matching row increments the count
+UNSAT | a nonempty key with zero fare still emits a subtotal
+UNSAT | Math.addExact is defined for every disjoint partial or global merge
+UNSAT | CUDA row start belongs to an active byte chunk
+UNSAT | CUDA row start cannot belong to another byte chunk
+UNSAT | CUDA window number equals floor division
+UNSAT | CUDA dense group slot bypasses the error sentinel and decodes to the same key
+UNSAT | CUDA low-word atomic add and high-word increment encode exact signed fare addition
+UNSAT | CUDA count and high word stay representable at every atomic prefix
+UNSAT | CUDA high-word corrections can be applied in a different order
+UNSAT | CUDA output high-word guard accepts exactly signed 64-bit totals
+UNSAT | CUDA guarded output decodes the signed fare total
+Z3 4.13.3
+UNSAT | AVX-512BW mask agrees with scalar delimiter predicate in every lane
+UNSAT | every nonzero mask has a least set bit
+UNSAT | ctz and mask-and-predecessor retain exactly the later matches
+UNSAT | only one lane meets the definition of ctz
+UNSAT | full vector load and block increment stay inside the byte array
+UNSAT | ctz lane translates to an in-bounds index in the preceding block
+UNSAT | exhausted mask enters a scalar tail shorter than 64 bytes
+UNSAT | zero mask extends the cleared input prefix without a gap
+UNSAT | least surviving lane splits earlier positions into prefix and lower lanes
+UNSAT | consuming the returned delimiter preserves cursor order and the buffered suffix
+UNSAT | one advancement in the scalar tail stays in bounds and extends its prefix
+UNSAT | updating from a delimiter or the end sentinel keeps the cursor in bounds
+UNSAT | accepted separator indices give bounded numeric spans and next row
+UNSAT | optional CR inspection and removal keep the fare span in bounds
+UNSAT | 13-digit fast-path guard makes all 16 loaded bytes available
+UNSAT | SSSE3 active lane accepts exactly ASCII 0 through 9
+UNSAT | three masked lanes cannot invalidate an otherwise decimal timestamp
+UNSAT | pmaddubsw cannot saturate on accepted decimal pairs
+UNSAT | pmaddwd cannot overflow on accepted 4-digit groups
+UNSAT | last group is 1000 times digit 13 and division recovers it
+UNSAT | SSSE3 decimal result equals scalar Horner and fits signed long
+SIMD scanner obligations complete.

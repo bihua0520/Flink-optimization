@@ -1,0 +1,99 @@
+{
+  "started_utc": "2026-12-13T15:40:27.710396+00:00",
+  "image": "sha256:346ef3af33278ddbfa2c19e9674aa74776957a0b880d92ae73172874d866c81f",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0",
+  "compiler_flags": [
+    "-O3",
+    "-std=c++17",
+    "-I/jni",
+    "-I/jni/linux"
+  ],
+  "source_sha256": {
+    "profile_simd.cpp": "8360ce8787a5edf7bf7384f2c61d542bf51a43192e0cf9abda46d778659cfbb6",
+    "taxi_simd.cpp": "e0dd7e1405df3c6b28ecd5c5dc175542948396aea67e84dd483789a65d7786a1"
+  },
+  "cpu_model": "AMD Ryzen 9 9950X3D 16-Core Processor",
+  "docker_vcpu_id": 2,
+  "warmups_per_stage_per_scanner": 5,
+  "repeats_per_stage_per_scanner": 30,
+  "seed": 20261213,
+  "input_shards": [
+    {
+      "name": "part-00.csv",
+      "bytes": 16713450,
+      "sha256": "a5e262e5d8840155412438ea34aa9a5138585defc271d4145ab8ccc464f770cd"
+    },
+    {
+      "name": "part-01.csv",
+      "bytes": 16711194,
+      "sha256": "0254bbbffb654f243aca4d355889c279199c6a56dc85f5bf03583a7da1677aac"
+    },
+    {
+      "name": "part-02.csv",
+      "bytes": 16715212,
+      "sha256": "4012f2e32c21a2cf80e34f18ffb92be7a294770fc5aa3182e14c2ce231abb2eb"
+    },
+    {
+      "name": "part-03.csv",
+      "bytes": 16718602,
+      "sha256": "4a359e990bec7455445835a5aa26240bc78ae059018db4a221ff232fb6887b13"
+    }
+  ],
+  "validation": {
+    "rows": 2964606,
+    "bytes": 66858458,
+    "delimiters": 8893818,
+    "timestamp_fast_path_rows": 2964606,
+    "subtotal_rows": 203289,
+    "delimiter_checksum": 74332473998450,
+    "timestamp_checksum": 5056050532093471000,
+    "subtotal_checksum": 9150249444342567788
+  },
+  "stages": {
+    "delimiter_scan": {
+      "median_ms": {
+        "native-scalar": 21.212125,
+        "simd": 6.073759
+      },
+      "paired_repeats": 30,
+      "simd_faster_repeats": 30,
+      "median_reduction_ms": 15.100019500000002,
+      "median_reduction_percent": 71.346,
+      "median_reduction_percent_ci95": [
+        71.246,
+        71.523
+      ],
+      "median_speedup_ratio": 3.49
+    },
+    "timestamp_parse": {
+      "median_ms": {
+        "native-scalar": 15.972753,
+        "simd": 5.296256
+      },
+      "paired_repeats": 30,
+      "simd_faster_repeats": 30,
+      "median_reduction_ms": 10.6173775,
+      "median_reduction_percent": 66.881,
+      "median_reduction_percent_ci95": [
+        66.462,
+        67.124
+      ],
+      "median_speedup_ratio": 3.0194
+    },
+    "native_preaggregation": {
+      "median_ms": {
+        "native-scalar": 53.473411,
+        "simd": 39.895656
+      },
+      "paired_repeats": 30,
+      "simd_faster_repeats": 30,
+      "median_reduction_ms": 13.930876499999997,
+      "median_reduction_percent": 25.839,
+      "median_reduction_percent_ci95": [
+        25.184,
+        26.497
+      ],
+      "median_speedup_ratio": 1.3484
+    }
+  }
+}

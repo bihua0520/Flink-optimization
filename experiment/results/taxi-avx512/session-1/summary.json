@@ -1,0 +1,175 @@
+{
+  "experiment": {
+    "series": "20261213T133339648887Z",
+    "container": "taxi-bench-avx512",
+    "container_id": "f4cd79b91d78a3c56ba73ba4f64a6864e5f91e795d263e11db1edb4e8ac7aea9",
+    "container_started_utc": "2026-12-13T13:33:34.697993006Z",
+    "image": "sha256:bc50eee03c2e3368c891203cff405a5a511de413a6ab4d0cd60906c5e4514d1d",
+    "jvm_environment": {
+      "FLINK_ENV_JAVA_OPTS_JM": "-XX:+UseG1GC -XX:ActiveProcessorCount=4",
+      "FLINK_ENV_JAVA_OPTS_TM": "-XX:+UseG1GC -XX:ActiveProcessorCount=4 -Xlog:gc",
+      "JDK_JAVA_OPTIONS": "--add-modules=jdk.incubator.vector"
+    },
+    "cpu_quota": 4,
+    "container_memory_bytes": 4294967296,
+    "native_library_path": "/opt/flink/workspace/experiment/build/libtaxi_simd.so",
+    "native_library_sha256": "7ea4830c89818e8c9586d0a656b243c221eddfa81bbb5a77d6dd51806a643263",
+    "job_jar_sha256": "d363ad3b10e4d876292dd499ae1e7289a2dd2ad7e6c4250361edb1ffa38a2983",
+    "source_parallelism": 4,
+    "aggregation_parallelism": 4,
+    "scanners": [
+      "native-scalar",
+      "avx512"
+    ],
+    "requested_warmups_per_scanner": 5,
+    "requested_repeats_per_scanner": 20,
+    "seed": 20261213,
+    "bootstrap_resamples": 12000,
+    "target_reduction_percent": 10.0,
+    "input": {
+      "rows": 2964606,
+      "bytes": 66858458,
+      "sha256": "2d44932b6a1ec1bbe2b5c63b413cf4ea3f7fabb7a234aa407a4bd63f286aa518",
+      "shards": [
+        {
+          "name": "part-00.csv",
+          "rows": 741152,
+          "bytes": 16713450,
+          "sha256": "a5e262e5d8840155412438ea34aa9a5138585defc271d4145ab8ccc464f770cd"
+        },
+        {
+          "name": "part-01.csv",
+          "rows": 741152,
+          "bytes": 16711194,
+          "sha256": "0254bbbffb654f243aca4d355889c279199c6a56dc85f5bf03583a7da1677aac"
+        },
+        {
+          "name": "part-02.csv",
+          "rows": 741151,
+          "bytes": 16715212,
+          "sha256": "4012f2e32c21a2cf80e34f18ffb92be7a294770fc5aa3182e14c2ce231abb2eb"
+        },
+        {
+          "name": "part-03.csv",
+          "rows": 741151,
+          "bytes": 16718602,
+          "sha256": "4a359e990bec7455445835a5aa26240bc78ae059018db4a221ff232fb6887b13"
+        }
+      ]
+    },
+    "output_canonical_sha256": "ff8306c7b329d2bcd5d8f8accf8f983211000a161101487c92d320b0c8951e01",
+    "complete": true,
+    "primary_scanners": [
+      "native-scalar",
+      "avx512"
+    ],
+    "cpu_model": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "cpu_avx512_flags": [
+      "avx512_bf16",
+      "avx512_bitalg",
+      "avx512_vbmi2",
+      "avx512_vnni",
+      "avx512_vp2intersect",
+      "avx512_vpopcntdq",
+      "avx512bw",
+      "avx512cd",
+      "avx512dq",
+      "avx512f",
+      "avx512ifma",
+      "avx512vbmi",
+      "avx512vl"
+    ]
+  },
+  "cold_jobs": [
+    {
+      "run_id": "cold-01-avx512",
+      "phase": "cold",
+      "repeat": 1,
+      "position_in_pair": 1,
+      "started_utc": "2026-12-13T13:33:40.839027+00:00",
+      "scanner": "avx512",
+      "flink_job_runtime_ms": 1310,
+      "cli_wall_ms": 2638.076,
+      "throughput_rows_per_second": 2263058.02,
+      "cpu_usage_ms": 7490.042,
+      "cpu_throttled_periods": 11,
+      "cpu_throttled_ms": 2904.722,
+      "output_groups": 203180,
+      "output_canonical_sha256": "ff8306c7b329d2bcd5d8f8accf8f983211000a161101487c92d320b0c8951e01",
+      "output_valid": true,
+      "log_path": "results/taxi-avx512/full-20261213T133339648887Z/logs/cold-01-avx512.log",
+      "output_path": "results/taxi-avx512/full-20261213T133339648887Z/trial-outputs/cold-01-avx512.csv"
+    },
+    {
+      "run_id": "cold-01-native-scalar",
+      "phase": "cold",
+      "repeat": 1,
+      "position_in_pair": 2,
+      "started_utc": "2026-12-13T13:33:44.796789+00:00",
+      "scanner": "native-scalar",
+      "flink_job_runtime_ms": 502,
+      "cli_wall_ms": 1936.049,
+      "throughput_rows_per_second": 5905589.64,
+      "cpu_usage_ms": 4358.157,
+      "cpu_throttled_periods": 4,
+      "cpu_throttled_ms": 1480.181,
+      "output_groups": 203180,
+      "output_canonical_sha256": "ff8306c7b329d2bcd5d8f8accf8f983211000a161101487c92d320b0c8951e01",
+      "output_valid": true,
+      "log_path": "results/taxi-avx512/full-20261213T133339648887Z/logs/cold-01-native-scalar.log",
+      "output_path": "results/taxi-avx512/full-20261213T133339648887Z/trial-outputs/cold-01-native-scalar.csv"
+    }
+  ],
+  "configurations": [
+    {
+      "scanner": "native-scalar",
+      "repeats": 20,
+      "all_outputs_valid": true,
+      "runtime_median_ms": 270.5,
+      "runtime_min_ms": 228,
+      "runtime_max_ms": 307,
+      "cli_wall_median_ms": 1515.4924999999998,
+      "throughput_median_rows_per_second": 10959763.879999999,
+      "cpu_usage_median_ms": 3230.1040000000003,
+      "cpu_throttled_periods_total": 31
+    },
+    {
+      "scanner": "avx512",
+      "repeats": 20,
+      "all_outputs_valid": true,
+      "runtime_median_ms": 263.0,
+      "runtime_min_ms": 212,
+      "runtime_max_ms": 381,
+      "cli_wall_median_ms": 1497.631,
+      "throughput_median_rows_per_second": 11272266.16,
+      "cpu_usage_median_ms": 3233.8505,
+      "cpu_throttled_periods_total": 35
+    }
+  ],
+  "paired_comparisons": {
+    "flink_job_runtime_ms": {
+      "paired_repeats": 20,
+      "avx512_faster_repeats": 9,
+      "median_reduction_ms": -0.5,
+      "median_reduction_percent": -0.171,
+      "median_reduction_percent_ci95": [
+        -6.24,
+        6.268
+      ],
+      "median_speedup_ratio": 0.9983,
+      "meets_target": false
+    },
+    "cli_wall_ms": {
+      "paired_repeats": 20,
+      "avx512_faster_repeats": 13,
+      "median_reduction_ms": 19.15949999999998,
+      "median_reduction_percent": 1.258,
+      "median_reduction_percent_ci95": [
+        -0.111,
+        2.193
+      ],
+      "median_speedup_ratio": 1.0127,
+      "meets_target": false
+    }
+  }
+}

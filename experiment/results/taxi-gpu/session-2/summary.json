@@ -1,0 +1,158 @@
+{
+  "experiment": {
+    "series": "20261213T123325514497Z",
+    "container": "taxi-bench-gpu",
+    "container_id": "3d902cf491be96615918a7c4c8bb1a5c90af2108db071ddaf7614a6ce93f61d1",
+    "container_started_utc": "2026-12-13T12:33:20.51858958Z",
+    "image": "sha256:bc50eee03c2e3368c891203cff405a5a511de413a6ab4d0cd60906c5e4514d1d",
+    "jvm_environment": {
+      "FLINK_ENV_JAVA_OPTS_JM": "-XX:+UseG1GC -XX:ActiveProcessorCount=4",
+      "FLINK_ENV_JAVA_OPTS_TM": "-XX:+UseG1GC -XX:ActiveProcessorCount=4 -Xlog:gc",
+      "JDK_JAVA_OPTIONS": "--add-modules=jdk.incubator.vector"
+    },
+    "cpu_quota": 4,
+    "container_memory_bytes": 4294967296,
+    "native_library_path": "/opt/flink/workspace/experiment/build/libtaxi_gpu.so",
+    "native_library_sha256": "4abeaf628bed9ed886b7ba936f3a2558fed9ea6279cf4c873532577db2082501",
+    "job_jar_sha256": "94aa1b0ed22585cb8ff134106892e4d23f2ff5190d6292447e9adecc543e6ae9",
+    "source_parallelism": 4,
+    "aggregation_parallelism": 4,
+    "scanners": [
+      "scalar",
+      "gpu"
+    ],
+    "requested_warmups_per_scanner": 5,
+    "requested_repeats_per_scanner": 20,
+    "seed": 20261214,
+    "bootstrap_resamples": 12000,
+    "target_reduction_percent": 10.0,
+    "input": {
+      "rows": 2964606,
+      "bytes": 66858458,
+      "sha256": "2d44932b6a1ec1bbe2b5c63b413cf4ea3f7fabb7a234aa407a4bd63f286aa518",
+      "shards": [
+        {
+          "name": "part-00.csv",
+          "rows": 741152,
+          "bytes": 16713450,
+          "sha256": "a5e262e5d8840155412438ea34aa9a5138585defc271d4145ab8ccc464f770cd"
+        },
+        {
+          "name": "part-01.csv",
+          "rows": 741152,
+          "bytes": 16711194,
+          "sha256": "0254bbbffb654f243aca4d355889c279199c6a56dc85f5bf03583a7da1677aac"
+        },
+        {
+          "name": "part-02.csv",
+          "rows": 741151,
+          "bytes": 16715212,
+          "sha256": "4012f2e32c21a2cf80e34f18ffb92be7a294770fc5aa3182e14c2ce231abb2eb"
+        },
+        {
+          "name": "part-03.csv",
+          "rows": 741151,
+          "bytes": 16718602,
+          "sha256": "4a359e990bec7455445835a5aa26240bc78ae059018db4a221ff232fb6887b13"
+        }
+      ]
+    },
+    "output_canonical_sha256": "ff8306c7b329d2bcd5d8f8accf8f983211000a161101487c92d320b0c8951e01",
+    "complete": true,
+    "nvidia_smi": [
+      "NVIDIA GeForce RTX 5080, 621.14, 16303 MiB"
+    ]
+  },
+  "cold_jobs": [
+    {
+      "run_id": "cold-01-scalar",
+      "phase": "cold",
+      "repeat": 1,
+      "position_in_pair": 1,
+      "started_utc": "2026-12-13T12:33:26.629827+00:00",
+      "scanner": "scalar",
+      "flink_job_runtime_ms": 1283,
+      "cli_wall_ms": 2699.696,
+      "throughput_rows_per_second": 2310682.77,
+      "cpu_usage_ms": 7702.446,
+      "cpu_throttled_periods": 11,
+      "cpu_throttled_ms": 3619.568,
+      "output_groups": 203180,
+      "output_canonical_sha256": "ff8306c7b329d2bcd5d8f8accf8f983211000a161101487c92d320b0c8951e01",
+      "output_valid": true,
+      "log_path": "results/taxi-gpu/full-20261213T123325514497Z/logs/cold-01-scalar.log",
+      "output_path": "results/taxi-gpu/full-20261213T123325514497Z/trial-outputs/cold-01-scalar.csv"
+    },
+    {
+      "run_id": "cold-01-gpu",
+      "phase": "cold",
+      "repeat": 1,
+      "position_in_pair": 2,
+      "started_utc": "2026-12-13T12:33:30.777398+00:00",
+      "scanner": "gpu",
+      "flink_job_runtime_ms": 889,
+      "cli_wall_ms": 2614.265,
+      "throughput_rows_per_second": 3334764.9,
+      "cpu_usage_ms": 4980.649,
+      "cpu_throttled_periods": 5,
+      "cpu_throttled_ms": 1721.942,
+      "output_groups": 203180,
+      "output_canonical_sha256": "ff8306c7b329d2bcd5d8f8accf8f983211000a161101487c92d320b0c8951e01",
+      "output_valid": true,
+      "log_path": "results/taxi-gpu/full-20261213T123325514497Z/logs/cold-01-gpu.log",
+      "output_path": "results/taxi-gpu/full-20261213T123325514497Z/trial-outputs/cold-01-gpu.csv"
+    }
+  ],
+  "configurations": [
+    {
+      "scanner": "scalar",
+      "repeats": 20,
+      "all_outputs_valid": true,
+      "runtime_median_ms": 307.5,
+      "runtime_min_ms": 249,
+      "runtime_max_ms": 394,
+      "cli_wall_median_ms": 1554.6545,
+      "throughput_median_rows_per_second": 9641020.615,
+      "cpu_usage_median_ms": 3501.044,
+      "cpu_throttled_periods_total": 41
+    },
+    {
+      "scanner": "gpu",
+      "repeats": 20,
+      "all_outputs_valid": true,
+      "runtime_median_ms": 271.5,
+      "runtime_min_ms": 184,
+      "runtime_max_ms": 325,
+      "cli_wall_median_ms": 1553.2945,
+      "throughput_median_rows_per_second": 10921174.07,
+      "cpu_usage_median_ms": 3345.2405,
+      "cpu_throttled_periods_total": 30
+    }
+  ],
+  "paired_comparisons": {
+    "flink_job_runtime_ms": {
+      "paired_repeats": 20,
+      "gpu_faster_repeats": 16,
+      "median_reduction_ms": 24.5,
+      "median_reduction_percent": 7.516,
+      "median_reduction_percent_ci95": [
+        2.426,
+        11.344
+      ],
+      "median_speedup_ratio": 1.0813,
+      "meets_target": false
+    },
+    "cli_wall_ms": {
+      "paired_repeats": 20,
+      "gpu_faster_repeats": 11,
+      "median_reduction_ms": 13.976499999999987,
+      "median_reduction_percent": 0.876,
+      "median_reduction_percent_ci95": [
+        -0.389,
+        1.844
+      ],
+      "median_speedup_ratio": 1.0088,
+      "meets_target": false
+    }
+  }
+}

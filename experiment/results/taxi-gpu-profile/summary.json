@@ -1,0 +1,121 @@
+{
+  "experiment": {
+    "series": "20261213T154306716244Z",
+    "image": "sha256:bc50eee03c2e3368c891203cff405a5a511de413a6ab4d0cd60906c5e4514d1d",
+    "seed": 20261213,
+    "input": {
+      "rows": 2964606,
+      "bytes": 66858458,
+      "sha256": "2d44932b6a1ec1bbe2b5c63b413cf4ea3f7fabb7a234aa407a4bd63f286aa518",
+      "shards": [
+        {
+          "name": "part-00.csv",
+          "rows": 741152,
+          "bytes": 16713450,
+          "sha256": "a5e262e5d8840155412438ea34aa9a5138585defc271d4145ab8ccc464f770cd"
+        },
+        {
+          "name": "part-01.csv",
+          "rows": 741152,
+          "bytes": 16711194,
+          "sha256": "0254bbbffb654f243aca4d355889c279199c6a56dc85f5bf03583a7da1677aac"
+        },
+        {
+          "name": "part-02.csv",
+          "rows": 741151,
+          "bytes": 16715212,
+          "sha256": "4012f2e32c21a2cf80e34f18ffb92be7a294770fc5aa3182e14c2ce231abb2eb"
+        },
+        {
+          "name": "part-03.csv",
+          "rows": 741151,
+          "bytes": 16718602,
+          "sha256": "4a359e990bec7455445835a5aa26240bc78ae059018db4a221ff232fb6887b13"
+        }
+      ]
+    },
+    "source_parallelism": 4,
+    "aggregation_parallelism": 4,
+    "cpu_quota": 4,
+    "memory_bytes": 4294967296,
+    "warmup_pairs": 3,
+    "measured_pairs": 12,
+    "output_groups": 203180,
+    "output_canonical_sha256": "ff8306c7b329d2bcd5d8f8accf8f983211000a161101487c92d320b0c8951e01",
+    "native_library_sha256": "dc0789ee885021ae88bb2b8e256c13ab8c618c280de68217ef097684460e78b0",
+    "job_jar_sha256": "94aa1b0ed22585cb8ff134106892e4d23f2ff5190d6292447e9adecc543e6ae9",
+    "device_stage_times": "On each shard's CUDA stream. Intervals can overlap across shards.",
+    "host_native_ms": "JNI entry to output pack and optional free. Java's file read is outside this clock.",
+    "device": "NVIDIA GeForce RTX 5080, 621.14"
+  },
+  "configurations": [
+    {
+      "buffer_mode": "allocate",
+      "jobs": 12,
+      "shards": 48,
+      "shards_allocating_input": 48,
+      "shards_allocating_groups": 48,
+      "job_median_ms": 318.0,
+      "cli_median_ms": 1527.6705000000002,
+      "shard_median_ms": {
+        "h2d_ms": 4.74464,
+        "clear_ms": 0.759104,
+        "kernel_ms": 1.5735839999999999,
+        "d2h_ms": 1.403232,
+        "context_lease_ms": 0.011126,
+        "setup_ms": 3e-05,
+        "allocate_ms": 54.875835,
+        "jni_input_copy_ms": 0.850752,
+        "infer_windows_ms": 0.00047,
+        "host_device_section_ms": 17.699458999999997,
+        "pack_ms": 0.96108,
+        "free_ms": 22.2676675,
+        "native_ms": 95.6420185
+      }
+    },
+    {
+      "buffer_mode": "reuse",
+      "jobs": 12,
+      "shards": 48,
+      "shards_allocating_input": 0,
+      "shards_allocating_groups": 1,
+      "job_median_ms": 255.0,
+      "cli_median_ms": 1522.9095000000002,
+      "shard_median_ms": {
+        "h2d_ms": 4.596064,
+        "clear_ms": 0.518688,
+        "kernel_ms": 1.1308639999999999,
+        "d2h_ms": 0.983456,
+        "context_lease_ms": 0.011761,
+        "setup_ms": 3e-05,
+        "allocate_ms": 4e-05,
+        "jni_input_copy_ms": 1.661859,
+        "infer_windows_ms": 0.00067,
+        "host_device_section_ms": 18.720479500000003,
+        "pack_ms": 0.940299,
+        "free_ms": 7e-05,
+        "native_ms": 22.9931895
+      }
+    }
+  ],
+  "paired_comparisons": {
+    "flink_job_runtime_ms": {
+      "pairs": 12,
+      "reuse_faster": 11,
+      "median_reduction_percent": 16.497962821492234,
+      "bootstrap_percentile_ci95": [
+        10.667168544595144,
+        28.252776069150826
+      ]
+    },
+    "cli_wall_ms": {
+      "pairs": 12,
+      "reuse_faster": 6,
+      "median_reduction_percent": 0.45463021184486485,
+      "bootstrap_percentile_ci95": [
+        -1.091972214050584,
+        3.8621079969107415
+      ]
+    }
+  }
+}

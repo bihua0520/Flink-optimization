@@ -1,0 +1,47 @@
+{
+  "duckdb_version": "1.4.4",
+  "source_file": "yellow_tripdata_2024-01.parquet",
+  "source_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "source_rows": 2964624,
+  "valid_rows": 2964606,
+  "dropped_rows": 18,
+  "time_zone": "America/New_York",
+  "local_period_start_inclusive": "2024-01-01T00:00:00",
+  "local_period_end_exclusive": "2024-02-01T00:00:00",
+  "local_utc_offset": "-05:00",
+  "pickup_zone_id_inclusive_range": [
+    1,
+    265
+  ],
+  "window_ms": 900000,
+  "pilot_row_limit": 100000,
+  "input_columns": [
+    "pickup_time_epoch_ms",
+    "PULocationID",
+    "fare_cents"
+  ],
+  "expected_columns": [
+    "window_start_ms",
+    "zone",
+    "count",
+    "sum_cents"
+  ],
+  "outputs": {
+    "full.csv": {
+      "rows": 2964606,
+      "sha256": "2d44932b6a1ec1bbe2b5c63b413cf4ea3f7fabb7a234aa407a4bd63f286aa518"
+    },
+    "full-expected.csv": {
+      "rows": 203180,
+      "sha256": "ff8306c7b329d2bcd5d8f8accf8f983211000a161101487c92d320b0c8951e01"
+    },
+    "pilot.csv": {
+      "rows": 100000,
+      "sha256": "ad9a187cbfaee2a65e51f4f2cc305fedc6495ae2cd9cb67b236f250af615d809"
+    },
+    "pilot-expected.csv": {
+      "rows": 10234,
+      "sha256": "cfe0363bd29d60a9f5a0d5a2f2bb3f957d9f86bbe39313577319bd53de2ae2ba"
+    }
+  }
+}

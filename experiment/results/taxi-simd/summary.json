@@ -1,0 +1,97 @@
+{
+  "experiment": {
+    "series": "20261213T115611337506Z",
+    "container": "taxi-bench-simd",
+    "image": "sha256:bc50eee03c2e3368c891203cff405a5a511de413a6ab4d0cd60906c5e4514d1d",
+    "jvm_environment": {
+      "JDK_JAVA_OPTIONS": "--add-modules=jdk.incubator.vector",
+      "FLINK_ENV_JAVA_OPTS_JM": "-XX:+UseG1GC -XX:ActiveProcessorCount=4",
+      "FLINK_ENV_JAVA_OPTS_TM": "-XX:+UseG1GC -XX:ActiveProcessorCount=4 -XX:UseAVX=2 -Xlog:gc"
+    },
+    "cpu_quota": 4,
+    "container_memory_bytes": 4294967296,
+    "job_jar_sha256": "d037e18c545addfa1121c927c42e75113dffaddd0eae21ba5cf231800ee45c46",
+    "source_parallelism": 4,
+    "aggregation_parallelism": 4,
+    "scanners": [
+      "scalar",
+      "avx2"
+    ],
+    "requested_warmups_per_scanner": 5,
+    "requested_repeats_per_scanner": 12,
+    "seed": 20261213,
+    "input": {
+      "rows": 2964606,
+      "bytes": 66858458,
+      "sha256": "2d44932b6a1ec1bbe2b5c63b413cf4ea3f7fabb7a234aa407a4bd63f286aa518",
+      "shards": [
+        {
+          "name": "part-00.csv",
+          "rows": 741152,
+          "bytes": 16713450,
+          "sha256": "a5e262e5d8840155412438ea34aa9a5138585defc271d4145ab8ccc464f770cd"
+        },
+        {
+          "name": "part-01.csv",
+          "rows": 741152,
+          "bytes": 16711194,
+          "sha256": "0254bbbffb654f243aca4d355889c279199c6a56dc85f5bf03583a7da1677aac"
+        },
+        {
+          "name": "part-02.csv",
+          "rows": 741151,
+          "bytes": 16715212,
+          "sha256": "4012f2e32c21a2cf80e34f18ffb92be7a294770fc5aa3182e14c2ce231abb2eb"
+        },
+        {
+          "name": "part-03.csv",
+          "rows": 741151,
+          "bytes": 16718602,
+          "sha256": "4a359e990bec7455445835a5aa26240bc78ae059018db4a221ff232fb6887b13"
+        }
+      ]
+    },
+    "output_canonical_sha256": "ff8306c7b329d2bcd5d8f8accf8f983211000a161101487c92d320b0c8951e01"
+  },
+  "configurations": [
+    {
+      "scanner": "avx2",
+      "repeats": 12,
+      "all_outputs_valid": true,
+      "runtime_median_ms": 317.5,
+      "runtime_min_ms": 306,
+      "runtime_max_ms": 430,
+      "cli_wall_median_ms": 1547.7105000000001,
+      "throughput_median_rows_per_second": 9337364.89,
+      "cpu_usage_median_ms": 3592.6315,
+      "cpu_throttled_periods_total": 30
+    },
+    {
+      "scanner": "scalar",
+      "repeats": 12,
+      "all_outputs_valid": true,
+      "runtime_median_ms": 304.0,
+      "runtime_min_ms": 260,
+      "runtime_max_ms": 441,
+      "cli_wall_median_ms": 1557.12,
+      "throughput_median_rows_per_second": 9752943.219999999,
+      "cpu_usage_median_ms": 3476.6075,
+      "cpu_throttled_periods_total": 26
+    }
+  ],
+  "paired_comparison": {
+    "kind": "csv_scanner",
+    "baseline": {
+      "scanner": "scalar"
+    },
+    "candidate": {
+      "scanner": "avx2"
+    },
+    "paired_repeats": 12,
+    "candidate_faster_repeats": 3,
+    "runtime_median_reduction_ms": -39.5,
+    "runtime_median_reduction_percent": -14.771,
+    "runtime_median_speedup_ratio": 0.8722,
+    "cli_median_reduction_percent": 1.207
+  }
+}

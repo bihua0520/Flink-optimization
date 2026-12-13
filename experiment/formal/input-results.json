@@ -1,0 +1,39 @@
+{
+  "rows": 2964606,
+  "bytes": 66858458,
+  "sha256": "2d44932b6a1ec1bbe2b5c63b413cf4ea3f7fabb7a234aa407a4bd63f286aa518",
+  "groups": 203180,
+  "max_group_count": 263,
+  "max_group_positive_fare_cents": 1615250,
+  "max_group_negative_fare_magnitude_cents": 160000,
+  "shards": [
+    {
+      "name": "part-00.csv",
+      "rows": 741152,
+      "bytes": 16713450,
+      "window_span": 832,
+      "sha256": "a5e262e5d8840155412438ea34aa9a5138585defc271d4145ab8ccc464f770cd"
+    },
+    {
+      "name": "part-01.csv",
+      "rows": 741152,
+      "bytes": 16711194,
+      "window_span": 749,
+      "sha256": "0254bbbffb654f243aca4d355889c279199c6a56dc85f5bf03583a7da1677aac"
+    },
+    {
+      "name": "part-02.csv",
+      "rows": 741151,
+      "bytes": 16715212,
+      "window_span": 703,
+      "sha256": "4012f2e32c21a2cf80e34f18ffb92be7a294770fc5aa3182e14c2ce231abb2eb"
+    },
+    {
+      "name": "part-03.csv",
+      "rows": 741151,
+      "bytes": 16718602,
+      "window_span": 695,
+      "sha256": "4a359e990bec7455445835a5aa26240bc78ae059018db4a221ff232fb6887b13"
+    }
+  ]
+}
